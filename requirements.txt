@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+yt_dlp
+openai
+python-dotenv
+requests
+ffmpeg-python
+pytest
+mediapipe
+moviepy>=1.0.3
+opencv-python
+numpy

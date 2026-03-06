@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bata Clipper - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-b"></i></div>
+                <span class="logo-text">Bata Clipper <span class="ai-badge">AI</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-regular fa-folder"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Templates</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-photo-film"></i>
+                    <span>AI Assets</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="nav-group">
+                    <span class="nav-header">SYSTEM</span>
+                    <a href="#" class="nav-item">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fa-regular fa-circle-question"></i>
+                        <span>Support</span>
+                    </a>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User">
+                    </div>
+                    <div class="user-info">
+                        <span class="name">Alex Doe</span>
+                        <span class="plan">Pro Plan</span>
+                    </div>
+                    <button class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Create Viral Shorts</h1>
+                <p>Turn long-form videos into engaging clips for TikTok, Reels, and Shorts using our advanced AI engine.</p>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Input Card -->
+                <section class="input-card">
+                    <div class="source-toggle">
+                        <label class="radio-label">
+                            <input type="radio" name="source" value="url" checked>
+                            <span class="radio-custom"></span>
+                            YouTube URL
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="source" value="file">
+                            <span class="radio-custom"></span>
+                            Local File
+                        </label>
+                    </div>
+
+                    <div class="input-row" id="urlInputWrapper">
+                        <div class="input-field-wrapper">
+                            <i class="fa-brands fa-youtube input-icon"></i>
+                            <input type="text" id="videoUrl" placeholder="Paste YouTube URL here...">
+                        </div>
+                    </div>
+
+                    <div class="input-row hidden" id="fileInputWrapper">
+                         <div class="input-field-wrapper">
+                            <i class="fa-solid fa-file-video input-icon"></i>
+                            <input type="file" id="videoFile" accept="video/*" class="file-input">
+                            <label for="videoFile" id="fileLabel">Choose a video file...</label>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="setting-group">
+                            <label>TARGET PLATFORM</label>
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>TikTok (9:16)</option>
+                                    <option>Instagram Reels (9:16)</option>
+                                    <option>YouTube Shorts (9:16)</option>
+                                    <option>Landscape (16:9)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="setting-group duration-group">
+                            <div class="label-row">
+                                <label>DURATION</label>
+                                <span class="value-display" id="durationValue">15s - 60s</span>
+                            </div>
+                            <div class="range-wrapper">
+                                <input type="range" id="minDuration" min="15" max="60" value="15" step="1">
+                                <input type="range" id="maxDuration" min="15" max="60" value="60" step="1">
+                                <div class="range-track"></div>
+                            </div>
+                        </div>
+
+                        <div class="setting-group toggles-group">
+                            <label class="toggle-row">
+                                <span>AI Auto-Captions</span>
+                                <input type="checkbox" checked>
+                                <span class="toggle-switch"></span>
+                            </label>
+                            <label class="toggle-row">
+                                <span>Face Tracking</span>
+                                <input type="checkbox">
+                                <span class="toggle-switch"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="downloadOnly">
+                        <span class="custom-checkbox"></span>
+                        Skip AI Processing (Download Only)
+                    </label>
+
+                    <button id="analyzeBtn" class="analyze-btn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Analyze Video</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </section>
+
+                <!-- Processing Status -->
+                <section id="statusSection" class="status-section hidden">
+                     <!-- Reusing stats steps layout but cleaner -->
+                    <div class="status-steps">
+                        <div class="step" id="step1"><i class="fa-solid fa-cloud-arrow-down"></i> Downloading</div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step2"><i class="fa-solid fa-file-audio"></i> Extracting</div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step3"><i class="fa-solid fa-closed-captioning"></i> Transcribing</div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step4"><i class="fa-solid fa-brain"></i> Analysing</div>
+                    </div>
+                </section>
+                
+                 <!-- Results & Downloads -->
+                <section id="resultsSection" class="hidden">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-chart-simple"></i> Analysis Results</h2>
+                         <button id="generateBtn" class="btn-sm">Generate Selected</button>
+                    </div>
+                    <div id="clipsGrid" class="cards-grid">
+                        <!-- Clips filled by JS -->
+                    </div>
+                </section>
+
+                 <section id="downloadsSection" class="hidden">
+                    <h2><i class="fa-solid fa-download"></i> Ready to Download</h2>
+                    <div id="downloadsList" class="downloads-list"></div>
+                 </section>
+
+                <!-- Recent Scores (Mock) -->
+                <section class="recent-scores">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-chart-line"></i> Recent Viral Scores</h2>
+                        <a href="#" class="view-all">View All History</a>
+                    </div>
+                    
+                    <div class="cards-grid">
+                        <!-- Card 1 -->
+                        <div class="score-card">
+                            <div class="video-preview">
+                                <div class="thumb" style="background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);"></div>
+                                <div class="video-meta">
+                                    <h3>Podcast Ep. 42 - AI...</h3>
+                                    <span>12:34 PM • YouTube</span>
+                                </div>
+                                <span class="badge high">High</span>
+                            </div>
+                            
+                            <div class="score-main">
+                                <span class="score-val">94</span><span class="score-total">/100</span>
+                                <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> Viral Potential</span>
+                            </div>
+                            
+                            <div class="score-bar-wrapper">
+                                <div class="score-bar" style="width: 94%"></div>
+                            </div>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric">
+                                    <label>HOOK SCORE</label>
+                                    <span>9.8</span>
+                                </div>
+                                <div class="metric">
+                                    <label>RETENTION</label>
+                                    <span>9.2</span>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Card 2 -->
+                         <div class="score-card">
+                            <div class="video-preview">
+                                <div class="thumb" style="background: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%);"></div>
+                                <div class="video-meta">
+                                    <h3>Tech Review: M3...</h3>
+                                    <span>Yesterday • Local File</span>
+                                </div>
+                                <span class="badge medium">Medium</span>
+                            </div>
+                            
+                            <div class="score-main">
+                                <span class="score-val">72</span><span class="score-total">/100</span>
+                                <span class="trend mid">Good Potential</span>
+                            </div>
+                            
+                             <div class="score-bar-wrapper">
+                                <div class="score-bar medium" style="width: 72%"></div>
+                            </div>
+                            
+                            <div class="metrics-grid">
+                                <div class="metric">
+                                    <label>HOOK SCORE</label>
+                                    <span>7.5</span>
+                                </div>
+                                <div class="metric">
+                                    <label>RETENTION</label>
+                                    <span>6.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                         <!-- Card 3 -->
+                         <div class="score-card">
+                             <div class="video-preview">
+                                <div class="thumb" style="background: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);"></div>
+                                <div class="video-meta">
+                                    <h3>Gaming Stream...</h3>
+                                    <span>2 days ago • Twitch</span>
+                                </div>
+                                <span class="badge processing">Processing</span>
+                            </div>
+                            
+                            <div class="processing-state">
+                                <span>Calculating score...</span>
+                                <div class="loader-bar"><div class="bar-fill"></div></div>
+                            </div>
+
+                             <div class="metrics-grid">
+                                <div class="metric">
+                                    <label>HOOK SCORE</label>
+                                    <span>-</span>
+                                </div>
+                                <div class="metric">
+                                    <label>RETENTION</label>
+                                    <span>-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast hidden"></div>
+    <script src="static/script.js"></script>
+</body>
+</html>
